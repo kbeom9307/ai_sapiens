@@ -20,6 +20,7 @@ ament_target_dependencies(${PROJECT_NAME} controller_interface geometry_msgs har
 pluginlib_export_plugin_description_file(controller_interface plugin.xml)
 install(TARGETS ${PROJECT_NAME} LIBRARY DESTINATION lib)
 install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/model_hx4_motor_mass.py DESTINATION lib/${PROJECT_NAME})
 
 if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)

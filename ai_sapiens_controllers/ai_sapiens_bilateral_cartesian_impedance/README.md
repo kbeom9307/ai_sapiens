@@ -44,3 +44,15 @@ K and D are diagonal in the base frame; linear axes precede angular axes. Set th
 On activation both references start at the measured wrists. After a target timeout both measured wrist poses are captured once and held. A fresh pair resumes tracking. On deactivation or invalid feedback the plugin clears feedforward and joint stiffness and requests joint damping with `fallback_kd`. Damping alone does not hold the arms against gravity. A feedback or write fault requires a new activation; controller-manager hardware error handling must address disconnected or stale drives. The position tolerance beyond URDF limits is three degrees, matching the K1 upper-body feedback check.
 
 Gravity is a constant vector in the base frame, appropriate for a fixed upright torso. The URDF provides inertia through each wrist. For the attached hand and tool, supply equivalent payload mass (kg) and centre of mass (m in the wrist frame). Example payloads are zero. Tool forces are not measured by this controller and joint torque caps do not prescribe a contact force in newtons.
+
+### K1 with HX4-D12 hands
+
+For an **offline motor-only model**, generate a separate URDF from the expanded 7-DOF description:
+
+```sh
+ros2 run ai_sapiens_bilateral_cartesian_impedance model_hx4_motor_mass.py k1.urdf k1_hx4_motor_only.urdf
+```
+
+Each HX4-D12 contains twelve XM335-T323-T actuators at 27 g each, giving 0.324 kg of known components per hand. The generator puts each motor's mass at its joint origin at zero finger angles and combines these point masses with the corresponding wrist inertia. This preserves the arm links, joint transforms and wrist EEFs and makes the mass visible to the wrist-ended gravity calculation. Keep the additional payload parameters at zero for this motor-only example. [HX4-D12 parts](https://docs.robotis.com/docs/systems/hx_friends/#hx-friends-hx4-d12) · [XM335-T323-T specifications](https://docs.robotis.com/docs/dxl/model_reference/x_series/xm_series/xm335-t323/#specifications)
+
+The joint origins approximate the motor centres. Palm, frames, sensors, wiring, attached tools and changes in finger configuration are outside this model. For physical gravity compensation with a measured complete assembly, use the original URDF and its payload mass and wrist-frame centre of mass.
