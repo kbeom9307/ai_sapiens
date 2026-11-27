@@ -13,6 +13,7 @@
 
   <exec_depend>ai_sapiens_bringup</exec_depend>
   <exec_depend>ai_sapiens_interfaces</exec_depend>
+  <exec_depend>ai_sapiens_bilateral_cartesian_impedance</exec_depend>
   <exec_depend>ai_sapiens_description</exec_depend>
   <exec_depend>ai_sapiens_joint_group_impedance_controller</exec_depend>
   <exec_depend>ai_sapiens_mujoco</exec_depend>

@@ -1,0 +1,27 @@
+# Reference settings for development. These Cartesian gains have not been tuned on hardware.
+/**/controller_manager:
+  ros__parameters:
+    bilateral_eef_controller:
+      type: ai_sapiens_bilateral_cartesian_impedance/BilateralController
+
+/**/bilateral_eef_controller:
+  ros__parameters:
+    base_frame: torso_link
+    eef_frames: [left_wrist_yaw_link, right_wrist_yaw_link]
+    # Translation in N/m, rotation in Nm/rad, all expressed in torso axes.
+    stiffness: [100.0, 100.0, 100.0, 5.0, 5.0, 5.0]
+    # Translation in Ns/m, rotation in Nms/rad.
+    damping: [12.0, 12.0, 12.0, 1.0, 1.0, 1.0]
+    # Nm per joint, in shoulder pitch/roll/yaw, elbow, wrist roll/pitch/yaw order.
+    torque_limits: [10.0, 10.0, 10.0, 8.0, 3.0, 3.0, 3.0]
+    max_torque_rate: 30.0
+    joint_damping: 0.2
+    fallback_kd: 1.0
+    max_linear_speed: 0.15
+    max_angular_speed: 0.7
+    target_timeout: 0.25
+    gravity: [0.0, 0.0, -9.81]
+    left.payload_mass: 0.0
+    left.payload_com: [0.0, 0.0, 0.0]
+    right.payload_mass: 0.0
+    right.payload_com: [0.0, 0.0, 0.0]

@@ -1,0 +1,7 @@
+<library path="ai_sapiens_bilateral_cartesian_impedance">
+  <class name="ai_sapiens_bilateral_cartesian_impedance/BilateralController"
+         type="ai_sapiens_cartesian::BilateralController"
+         base_class_type="controller_interface::ControllerInterface">
+    <description>Independent left and right wrist impedance from one stamped pair of EEF poses.</description>
+  </class>
+</library>
